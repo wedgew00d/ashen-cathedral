@@ -1,0 +1,17 @@
+# Dependencies and intermediate bundle
+node_modules/
+b.js
+__pycache__/
+*.pyc
+
+# Local captures from check.py, testreview.py, proof.py and motion.py
+/mobile.png
+/reviewwide.png
+/close.png
+/solorun.png
+/scenes.png
+/mobileviewer.png
+/landscape.png
+/proof/
+/frames/
+/Ashen-Cathedral-*-Motion.mp4
