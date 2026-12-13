@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASHEN CATHEDRAL　騎士の造形比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111014;color:#eae0cf;font:13px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;color-scheme:dark}button{font:inherit;color:inherit;letter-spacing:.06em;padding:8px 14px;border:1px solid #50423b;background:#201e21;cursor:pointer;border-radius:3px}
+button:hover,button[aria-pressed=true]{background:#493525;border-color:#b59260;color:#ffdfad}button:focus-visible{outline:2px solid #e8bc85}header,footer,nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:14px max(2%,14px);gap:12px;flex-shrink:0}
+h1{font:19px Georgia,serif;letter-spacing:.18em;margin:0 0 5px}small{font:11px Georgia,serif;color:#c3a27e;letter-spacing:.155em}main{position:relative;flex:1;min-height:0;overflow:hidden;border-block:1px solid #534334;background:radial-gradient(ellipse at center,#6f6257,#29252a)}
+#world,canvas,#design,#shots{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#world{background:#19171a}#world:after{position:absolute;content:'';top:0;height:100%;left:50%;width:1px;background:#f8d09942;pointer-events:none}#world.solo:after,.solo #prev{display:none}
+#design{object-fit:contain;background:#251f20}
+.label{pointer-events:none;position:absolute;top:16px;padding:6px 12px;background:#121015cc;border:1px solid #f0d4a150;color:#ffe4b9;letter-spacing:.09em;font-size:12px}
+#prev,.solo #next{left:2%}#next{left:52%}
+#help{color:#b7a795;font-size:12px;line-height:1.8;padding:0 18px 10px;text-align:center}input{width:92px;accent-color:#cca16a;vertical-align:middle}label{margin-left:6px;font-size:12px}#shots{border:0}
+[hidden]{display:none!important}
+@media(max-width:890px){header,footer{padding:8px 10px;gap:7px}button{padding:6px 9px;font-size:12px}h1{font-size:14px;margin:0}small{font-size:10px}.label{font-size:10px;padding:4px 6px;top:8px}#help{padding-bottom:5px;font-size:11px}input{width:65px}nav{gap:4px}}
+@media(max-width:590px){header nav,footer nav{width:100%;justify-content:center}header{justify-content:center}h1{display:inline;margin-right:10px}button{font-size:11px;padding:6px 7px}small{font-size:9px}label{font-size:10px}#help{font-size:10px}#world:not(.solo):after{left:0;top:50%;height:1px;width:100%}#next{left:2%;top:calc(50% + 8px)}.solo #next{top:8px}}
+@media(max-height:500px){#help,small{display:none}header,footer{padding:5px 8px}button{font-size:11px;padding:4px 7px}h1{font-size:13px}.label{font-size:9px}}
+</style>
+<header><div><h1>ASHEN CATHEDRAL</h1><small>CHARACTER STUDY　/　0.4.2</small></div>
+<nav id=tabs><button>新旧 3D</button><button>新版 3D</button><button>デザイン画</button><button>ゲーム画面</button></nav></header>
+<main>
+<div id=world><div class=label id=prev>v0.4.1</div><div class=label id=next>v0.4.2</div></div>
+<img src="__DESIGN__" id=design alt="新しい騎士のデザイン画" hidden>
+<iframe title="ゲーム内の新旧比較" id=shots hidden></iframe>
+</main>
+<footer>
+<nav id=views><button>斜め</button><button>正面</button><button>側面</button><button>背面</button><button>胸像</button><button id=spin>自動回転</button></nav>
+<nav id=motion><button>待機</button><button>歩く</button><button>走る</button><button id=stop>停止</button><label>倍率 <input id=zoom type=range min=0 max=100 value=0></label></nav>
+</footer>
+<div id=help>ドラッグで回転　／　ホイールで拡大　／　スペースで停止・再開</div>

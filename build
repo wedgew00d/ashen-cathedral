@@ -1,0 +1,4 @@
+set -e
+node_modules/.bin/esbuild game.js --bundle --minify --outfile=b.js
+(cat head; echo '<script>/*'; cat node_modules/three/LICENSE; echo '*/'; cat b.js; echo '</script>') > Ashen-Cathedral-v042.html
+cp Ashen-Cathedral-v042.html index.html

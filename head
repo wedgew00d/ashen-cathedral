@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>ASHEN CATHEDRAL · 灰燼の大聖堂　0.4.2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100f14;overflow:hidden;touch-action:none;user-select:none;color:#fae7c4;font:12px Georgia,"Yu Mincho",serif}
+canvas,aside,header,footer,#pad,#shade,#panel{position:fixed}
+canvas{inset:0}#shade{inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 48%,#10091a55 100%)}
+header,footer,aside,#panel{z-index:2;text-shadow:0 1px 5px black,0 0 12px black;letter-spacing:.14em}
+header{top:4%;left:3%;pointer-events:none;display:flex;align-items:center;gap:12px}
+b{display:block;font:clamp(13px,1.42vw,22px) Georgia;letter-spacing:.22em;margin-bottom:5px}
+small{opacity:.9;letter-spacing:.22em}
+aside{right:3%;top:4%;display:flex;gap:5px}
+button{background:linear-gradient(140deg,#272129df,#16151bd6);color:inherit;border:1px solid #dec79c67;padding:9px 14px;font:inherit;letter-spacing:.075em;cursor:pointer}
+button:hover,button[aria-expanded=true]{background:#543728;color:#fff0ce;border-color:#dfa95e}
+button:active{background:#8d6635}
+#panel{width:min(346px,95vw);top:calc(4% + 47px);right:3%;background:#14141af2;border:1px solid #b38f575e;box-shadow:0 7px 30px #0007;padding:11px 17px 16px;overflow:auto;max-height:calc(92dvh - 48px);touch-action:pan-y;z-index:6}
+#panel h3{color:#edc181;font:12px Georgia,serif;letter-spacing:.19em;display:flex;align-items:center;gap:12px;margin:13px 0 9px}
+#panel h3:after{content:'';height:1px;background:#ad8f5b55;flex:auto}
+#panel button{padding:8px 1px;background:#17181e;letter-spacing:.03em;border-color:#c59b5d4c}
+#panel button:hover{background:#553f2c}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.double{grid-template-columns:1fr 1fr}
+input{accent-color:#d2ab70;width:100%;min-width:72px}
+label{display:flex;align-items:center;justify-content:space-between;gap:9px;white-space:nowrap;margin:10px 0 0}
+kbd{font:11px Georgia;color:#d6a66a;padding-right:6px}
+#meter{margin-top:6px;font:11px monospace}
+footer{bottom:3.5%;text-align:center;pointer-events:none;left:0;right:0}
+footer span{display:inline-block;background:linear-gradient(90deg,transparent,#0c0c1499 14%,#0c0c1499 86%,transparent);padding:9px 6vw}
+#pad{display:none;bottom:8%;left:7%;border-radius:50%;border:1px solid #fffc;width:98px;height:98px;z-index:3;background:#130e1233}
+i{position:absolute;left:30px;top:30px;width:36px;height:36px;background:#fffa;border-radius:100%}
+.off header,.off footer,.off #pad,.off aside button:not(#h),.off #panel{display:none}.off aside{opacity:0}.off aside:hover{opacity:1}
+@media(pointer:coarse){#pad{display:block}footer{font-size:10px}.off aside{opacity:.46}.off aside:hover{opacity:.46}}
+@media(max-width:960px){header svg{display:none}button{padding:8px}footer{font-size:10px}}
+@media(max-width:690px){aside{top:calc(4% + 58px);left:3%;right:auto}#panel{top:calc(4% + 102px);left:3%;max-height:calc(92dvh - 106px)}footer span{max-width:82vw}.off aside{top:3%;right:3%;left:auto}}
+@media(max-width:420px){aside{gap:3px}aside button{font-size:11px;padding:8px 6px}}
+</style>
+<body><div id=shade></div>
+<header><svg width="38" height="48" viewBox="-21 -27 42 54" fill="none" stroke="#f1cd91" stroke-width="1.1"><circle r="14"/><circle r="18" stroke-width=".6"/><path d="M0-26L5-5 17 0 5 5 0 26 -5 5 -17 0 -5 -5Z M-12-12L12 12 M12-12L-12 12"/><circle r="3.5" fill="#f1cd91"/></svg>
+<div><b>ASHEN CATHEDRAL</b><small>灰燼の大聖堂　/　0.4.2</small><div id=meter hidden></div></div></header>
+<aside><button id=mode>一人称へ</button><button id=warp>眺望へ</button><button id=menu aria-controls=panel aria-expanded=false>視点・設定</button><button id=sound>音 OFF</button><button id=h>HUD</button></aside>
+<section id=panel hidden>
+<h3>視点</h3>
+<div class=grid><button data-shot="7"><kbd>7</kbd>騎士</button><button data-shot="8"><kbd>8</kbd>全身</button><button data-shot="9"><kbd>9</kbd>兜</button><button data-shot="1"><kbd>1</kbd>回廊</button><button id=mid data-shot="2"><kbd>2</kbd>門前</button><button data-shot="3"><kbd>3</kbd>柱</button><button data-shot="4"><kbd>4</kbd>足元</button><button data-shot="5"><kbd>5</kbd>祭扉</button><button data-shot="6"><kbd>6</kbd>西正面</button></div>
+<h3>描画と比較</h3>
+<div class="grid double"><button id=detail>J　聖堂 ON</button><button id=art>K　風化・王都 ON</button><button id=age>B　植生・汚れ ON</button><button id=water>P　反射 ON</button><button id=vol>L　光霧 ON</button><button id=q>画質　高</button></div>
+<h3>撮影</h3>
+<div class="grid double"><button id=freeze>T　時間停止</button><button id=save>PNG 保存</button></div>
+<label>追従距離<input type=range id=arm min=1.2 max=5 step=.01 value=3.28><output id=span>3.3 m</output></label>
+<label>垂直画角<input id=lens type=range min=31 max=96 value=62><output id=degree>62°</output></label>
+<label>音量<input id=gain type=range min=0 max=100 value=38><output id=percent>38%</output></label>
+</section>
+<footer><span id=help>WASD　移動　　Shift　走る　　ドラッグ　視点　　C　視点切替　　7〜9　騎士　　H　表示</span></footer><div id=pad><i></i></div>
